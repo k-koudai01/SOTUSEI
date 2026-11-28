@@ -572,6 +572,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WALL_03
       objectReference: {fileID: 0}
+    - target: {fileID: 9062921031193088594, guid: a6ff982ea0ab38b4e8f7a1a88a68e9d8, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -582,7 +586,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1012822141667734695, guid: a6ff982ea0ab38b4e8f7a1a88a68e9d8, type: 3}
   m_PrefabInstance: {fileID: 7541780113341098158}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6337147118929038922
+--- !u!114 &5532100961371451322
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
