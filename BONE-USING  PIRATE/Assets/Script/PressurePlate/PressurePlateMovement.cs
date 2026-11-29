@@ -32,11 +32,19 @@ public class PressurePlateMovement : MonoBehaviour
     [SerializeField]
     private float pressSpeed = 5f;
 
+    //=================================================================
+    // 内部変数
+    //=================================================================
+
     private Vector3 originalPosition;
 
     private Vector3 pressedPosition;
 
+    private float currentPressed;
+
     private PressurePlateController plateController;
+
+    private PressurePlateInteraction plateInteraction;
 
     //=================================================================
     // プロパティ
@@ -44,13 +52,22 @@ public class PressurePlateMovement : MonoBehaviour
 
     public float PressDepth => pressDepth;
 
+    public float CurrentPressed => currentPressed;
+
     //=================================================================
     // 初期化
     //=================================================================
 
     private void Start()
     {
+        if(plate == null)
+        {
+            Debug.LogError("感圧板のTransformが設定されていません。");
+            return;
+        }
+
         plateController = GetComponent<PressurePlateController>();
+        plateInteraction = GetComponent<PressurePlateInteraction>();
 
         // 感圧板の初期位置と押された位置を計算
         originalPosition = plate.localPosition;
@@ -67,5 +84,7 @@ public class PressurePlateMovement : MonoBehaviour
             targetPosition,
             Time.deltaTime * pressSpeed
         );
+
+        currentPressed = originalPosition.y - plate.localPosition.y;
     }
 }

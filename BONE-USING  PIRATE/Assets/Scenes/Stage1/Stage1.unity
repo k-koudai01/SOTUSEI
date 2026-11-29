@@ -176,6 +176,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f261768047f1c443bc7c0c50794e815, type: 3}
+--- !u!4 &53607947 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+  m_PrefabInstance: {fileID: 8308209956464492693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &56893175 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6753397155773952880, guid: 8f261768047f1c443bc7c0c50794e815, type: 3}
@@ -1052,6 +1057,7 @@ Transform:
   - {fileID: 256227551}
   - {fileID: 315799276}
   - {fileID: 1490615203}
+  - {fileID: 53607947}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &730538956
@@ -3680,19 +3686,27 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 687125406}
     m_Modifications:
+    - target: {fileID: -886631580781862037, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: pressDepth
+      value: 0.075
+      objectReference: {fileID: 0}
     - target: {fileID: 1095350111715961476, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_Name
       value: PressurePlate
       objectReference: {fileID: 0}
+    - target: {fileID: 1331733472592960876, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: plate
+      value: 
+      objectReference: {fileID: 53607947}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.173
+      value: 3.5913901
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.4
+      value: -3.5729501
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3704,15 +3718,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3730,10 +3744,6 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -6803343291197802280, guid: 0feff28a99862444693d71b08aa49523, type: 3}
-    - target: {fileID: 8259944305203094756, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
-      propertyPath: pressDepth
-      value: 0.12
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3749,4 +3759,3 @@ SceneRoots:
   - {fileID: 687125406}
   - {fileID: 1536670152}
   - {fileID: 594784448}
-  - {fileID: 8308209956464492693}
