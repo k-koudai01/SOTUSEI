@@ -10,7 +10,7 @@ using UnityEngine;
 /// <summary>
 /// 色に応じた鍵付きドアの処理を行うクラス
 /// </summary>
-public class LockDoorOnColor : MonoBehaviour
+public class LockDoorOnColor : MonoBehaviour, IActivatable
 {
     //==================================================================
     // 変数
@@ -37,6 +37,19 @@ public class LockDoorOnColor : MonoBehaviour
 
     public void OpenDoor()
     {
+        if(isOpen) { return; }
+
+        Debug.Log($"{gameObject.name}のドアが開きました");
+
         isOpen = true;
+    }
+
+    //==================================================================
+    // アクティベート処理
+    //==================================================================
+
+    public void Activate()
+    { 
+        OpenDoor();
     }
 }

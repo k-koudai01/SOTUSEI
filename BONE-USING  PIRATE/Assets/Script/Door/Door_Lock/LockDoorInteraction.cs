@@ -17,9 +17,16 @@ public class LockDoorInteraction : Interactable
     // 変数宣言
     //==========================================================
 
-    [Header("ドアの設定")]
-    [SerializeField]
     private LockDoorOnColor lockDoor;
+
+    //==========================================================
+    // 初期化
+    //==========================================================
+
+    private void Awake()
+    {
+        lockDoor = GetComponent<LockDoorOnColor>();
+    }
 
     //==========================================================
     // インタラクト処理
@@ -29,18 +36,15 @@ public class LockDoorInteraction : Interactable
     {
         if(lockDoor.IsOpen) { return; }
 
-        // 対応する色の鍵を持っているか確認
-        if(InventoryManager.Instance.HasKey(lockDoor.DoorColor))
-        {
-            // 鍵を1つ消費
-            InventoryManager.Instance.UseKey(lockDoor.DoorColor);
-
-            // ドアを開く
-            lockDoor.OpenDoor();
-        }
-        else
+        /* 鍵を持っていない */
+        if(!InventoryManager.Instance.HasKey(lockDoor.DoorColor))
         {
             Debug.Log("対応する鍵を持っていません");
+            return;
         }
+
+        /* 鍵を持っている */
+        InventoryManager.Instance.UseKey(lockDoor.DoorColor);
+        lockDoor.OpenDoor();
     }
 }
