@@ -29,10 +29,15 @@ public partial class ChasePlayerAction : Action
     [SerializeReference]
     public BlackboardVariable<GameObject> Target;
 
+    [SerializeReference]
+    public BlackboardVariable<GameObject> Owner;
+
     [SerializeField]
     private float stoppingDistance = 1.5f;
 
-    private EnemyMovement movement;
+    private EnemyMovement movement; 
+
+    private PlayerDetector detector;
 
     //=====================================================================
     // アクション開始時の処理
@@ -40,9 +45,14 @@ public partial class ChasePlayerAction : Action
 
     protected override Status OnStart()
     {
-        movement = GameObject.FindWithTag("Enemy")?.GetComponent<EnemyMovement>();
+        if(Owner == null || Owner.Value == null) { return Status.Failure; }
+        if(Target == null) { return Status.Failure; }
 
-        return movement == null ? Status.Failure : Status.Running;
+        movement = Owner.Value.GetComponent<EnemyMovement>();
+        detector = Owner.Value.GetComponent<PlayerDetector>();
+        if(movement == null || detector == null) { return Status.Failure; }
+
+        return Status.Running;
     }
 
     //=====================================================================
@@ -51,17 +61,22 @@ public partial class ChasePlayerAction : Action
 
     protected override Status OnUpdate()
     {
-        if(Target.Value == null)
+        if(Target == null || detector == null || movement == null) { return Status.Failure; }
+
+        // 追跡中もプレイヤーが検知範囲内にいるか確認
+        if(!detector.TryFindPlayer(out Transform player))
         {
+            Target.Value = null;
             movement.Stop();
             return Status.Failure;
         }
 
-        // プレイヤーとの距離を計算
-        float distance = 
-            Vector3.Distance(movement.transform.position, Target.Value.transform.position);
+        GameObject playerObject = player.gameObject;
+        Target.Value = playerObject;
 
-        if(distance <= stoppingDistance)
+        float distanceX = Mathf.Abs(
+            movement.transform.position.x - Target.Value.transform.position.x);
+        if(distanceX <= movement.StoppingDistance)
         {
             movement.Stop();
             return Status.Success;

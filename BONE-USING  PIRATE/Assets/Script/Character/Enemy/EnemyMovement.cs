@@ -6,19 +6,34 @@
 /*********************************************************************/
 
 using UnityEngine;
-using UnityEngine.AI;
 
 /// <summary>
 /// 敵の移動を制御するクラス
 /// </summary>
-[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyMovement : MonoBehaviour
 {
     //=====================================================================
     // 変数宣言
     //=====================================================================
 
-    private NavMeshAgent agent;
+    [Header("移動設定")]
+
+    [SerializeField]
+    private float moveSpeed = 2.0f;
+
+    [SerializeField]
+    private float stoppingDistance = 0.025f;
+
+    private Rigidbody2D rb;
+
+    private float moveDirection;
+
+    //=====================================================================
+    // プロパティ
+    //=====================================================================
+
+    public float StoppingDistance => stoppingDistance;
 
     //=====================================================================
     // 初期化
@@ -26,7 +41,17 @@ public class EnemyMovement : MonoBehaviour
 
     private void Awake()
     {
-        agent = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    //=====================================================================
+    // 更新処理
+    //=====================================================================
+
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = 
+            new Vector2(moveDirection * moveSpeed, rb.linearVelocity.y);
     }
 
     //=====================================================================
@@ -35,10 +60,20 @@ public class EnemyMovement : MonoBehaviour
 
     public void MoveTo(Vector2 position)
     {
-        if(!agent.isOnNavMesh) { return; }
+        float directionX = position.x - rb.position.x;
 
-        agent.isStopped = false;
-        agent.SetDestination(position);
+        // 方向がほぼゼロの場合は停止する
+        if(Mathf.Abs(directionX) < stoppingDistance)
+        {
+            Stop();
+            return;
+        }
+        moveDirection = Mathf.Sign(directionX);
+
+        // 移動方向に応じてスプライトの向きを変更する
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x) * moveDirection;
+        transform.localScale = scale;
     }
 
     //=====================================================================
@@ -47,9 +82,6 @@ public class EnemyMovement : MonoBehaviour
 
     public void Stop()
     {
-        if(!agent.isOnNavMesh) { return; }
-
-        agent.isStopped = true;
-        agent.ResetPath();
+        moveDirection = 0.0f;
     }
 }

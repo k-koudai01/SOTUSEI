@@ -32,16 +32,26 @@ public class PlayerDetector : MonoBehaviour
     public bool TryFindPlayer(out Transform player)
     {
         // プレイヤーのコライダーを検出
-        Collider[] colliders = Physics.OverlapSphere(
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(
             transform.position,
             detectionRange,
             playerLayer);
 
         // 検出されたコライダーが存在する場合、最初のコライダーのTransformを返す
-        foreach(Collider collider in colliders)
+        foreach(Collider2D collider in colliders)
         {
-            player = collider.transform;
-            return true;
+            Transform current = collider.transform;
+
+            while(current != null)
+            {
+                if(current.CompareTag("Player"))
+                {
+                    player = current;
+                    return true;
+                }
+
+                current = current.parent;
+            }
         }
 
         player = null;

@@ -29,6 +29,9 @@ public partial class FindPlayerAction : Action
     [SerializeReference]
     public BlackboardVariable<GameObject> Target;
 
+    [SerializeReference]
+    public BlackboardVariable<GameObject> Owner;
+
     private PlayerDetector detector;
 
     //=====================================================================
@@ -37,9 +40,10 @@ public partial class FindPlayerAction : Action
 
     protected override Status OnStart()
     {
-        // プレイヤー検知用のコンポーネントを取得
-        // ?はnullチェック
-        detector = GameObject.FindWithTag("Enemy")?.GetComponent<PlayerDetector>();
+        if(Owner == null || Owner.Value == null) { return Status.Failure; }
+        if(Target == null) { return Status.Failure; }
+
+        detector = Owner.Value.GetComponent<PlayerDetector>();
 
         return detector == null ? Status.Failure : Status.Running;
     }
@@ -50,7 +54,7 @@ public partial class FindPlayerAction : Action
 
     protected override Status OnUpdate()
     {
-        if(detector == null) { return Status.Failure; }
+        if(detector == null || Target == null) { return Status.Failure; }
 
         // プレイヤーを検知できた場合はターゲットに設定して成功を返す
         // outは、C++でいう参照渡しのようなもの
