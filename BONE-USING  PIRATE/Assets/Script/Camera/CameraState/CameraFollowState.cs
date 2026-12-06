@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 namespace Assets.Script.CameraSystem.State
 {
@@ -54,28 +55,31 @@ namespace Assets.Script.CameraSystem.State
         }
 
         /// <summary>
-        /// プレイヤーの追尾位置を取得
-        /// </summary>
-        private Vector3 GetTargetPosition()
-        {
-            Vector2 playerPos = controller.Player.position;
-            Vector2 targetPos = playerPos + controller.Offset;
-
-            return new Vector3(targetPos.x, targetPos.y, controller.CameraTransform.position.z);
-        }
-
-        /// <summary>
         /// プレイヤーを追尾
         /// </summary>
         private void FollowPlayer(float deltaTime)
         {
-            Vector3 targetPos = GetTargetPosition();
+            Transform cameraTransform = controller.MainCamera.transform;
 
-            // カメラの位置を補間して追尾する
-            // Lerp関数を使用して、現在のカメラ位置と目標位置の間を補間する
-            controller.CameraTransform.position = Vector3.Lerp
+            Vector3 currentPos = cameraTransform.position;
+            Vector3 targetPos = controller.Player.position + (Vector3)controller.Offset;
+
+            if(controller.Bounds != null)
+            {
+                targetPos = controller.Bounds.ClampPosition
+                (
+                    targetPos,
+                    controller.MainCamera
+                );
+            }
+
+            // z座標は現在の値を維持
+            targetPos.z = currentPos.z;
+
+            // 線形保管でカメラを追尾
+            cameraTransform.position = Vector3.Lerp
             (
-                controller.CameraTransform.position,
+                currentPos,
                 targetPos,
                 controller.FollowSpeed * deltaTime
             );

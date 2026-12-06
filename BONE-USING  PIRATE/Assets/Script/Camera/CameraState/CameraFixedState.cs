@@ -46,10 +46,11 @@ namespace Assets.Script.CameraSystem.State
 
         private void SetFixedPosition()
         {
+            Transform cameraTransform = controller.MainCamera.transform;
             Vector3 currentPosition =
-                controller.CameraTransform.position;
+                cameraTransform.position;
 
-            controller.CameraTransform.position = new Vector3
+            cameraTransform.position = new Vector3
             (
                 fixedPosition.x,
                 fixedPosition.y,

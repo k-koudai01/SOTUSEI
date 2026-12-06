@@ -1,4 +1,6 @@
 ﻿
+using Assets.Script.CameraSystem.State;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Assets.Script.CameraSystem
@@ -12,26 +14,28 @@ namespace Assets.Script.CameraSystem
         // 変数
         //============================================
 
-        [Header("Camera Settings")]
+        [Header("カメラの設定")]
         [SerializeField]
         private Transform player;
-
-        [SerializeField]
-        private bool canFollowPlayer = true;
 
         [SerializeField]
         private float followSpeed = 5.0f;
 
         [SerializeField]
-        private Vector2 offset = Vector2.zero;
+        private Vector2 offset = new Vector2(2.0f, 0);
 
+        [Header("カメラの移動範囲")]
+        [SerializeField]
+        private CameraBounds cameraBounds;
+
+        private Camera mainCamera;
         private ICameraState currentCamera;
 
         //============================================
         // プロパティ
         //============================================
 
-        public Transform CameraTransform => transform;
+        public Camera MainCamera => mainCamera;
 
         public Transform Player => player;
 
@@ -39,9 +43,22 @@ namespace Assets.Script.CameraSystem
 
         public Vector2 Offset => offset;
 
+        public CameraBounds Bounds => cameraBounds;
+
         //============================================
         // 関数
         //============================================
+
+        private void Awake()
+        {
+            mainCamera = Camera.main;
+
+            if(mainCamera == null)
+            {
+                Debug.LogError("メインカメラが見つかりませんでした。");
+                enabled = false;
+            }
+        }
 
         private void Start()
         {
@@ -82,6 +99,15 @@ namespace Assets.Script.CameraSystem
         public void SetFixedCamera(Vector2 position)
         {
             ChangeState(new CameraFixedState(position));
+        }
+
+        /// <summary>
+        /// カメラの移動範囲を変更する
+        /// </summary>
+        /// <param name="bounds"></param>
+        public void SetBounds(CameraBounds bounds)
+        {
+            cameraBounds = bounds;
         }
     }
 }
