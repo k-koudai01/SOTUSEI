@@ -8565,7 +8565,7 @@ Transform:
   m_GameObject: {fileID: 935270459}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.29, y: 1.55, z: -10}
+  m_LocalPosition: {x: 5.82, y: -0.18, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -11870,7 +11870,7 @@ Transform:
   m_GameObject: {fileID: 1422857689}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6464987, y: 0, z: 0}
+  m_LocalPosition: {x: 0.6464987, y: 2.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11890,7 +11890,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Script.CameraSystem.CameraController
   player: {fileID: 886373991}
   followSpeed: 5
-  offset: {x: 0, y: 0}
+  offset: {x: 11, y: 3}
   cameraBounds: {fileID: 1741237213}
 --- !u!1001 &1424180667
 PrefabInstance:
@@ -14299,7 +14299,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 71.9, y: 29.3}
   m_EdgeRadius: 0
 --- !u!4 &1741237215
 Transform:
@@ -14310,9 +14310,9 @@ Transform:
   m_GameObject: {fileID: 1741237212}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19.42, y: 3.26, z: 0}
-  m_LocalScale: {x: 55.3, y: 15.777427, z: 1.327}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 19.04, y: 2.33, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 67328873}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
