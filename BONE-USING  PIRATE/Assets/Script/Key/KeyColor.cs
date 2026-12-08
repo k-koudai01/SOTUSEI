@@ -13,5 +13,6 @@ public enum KeyColor
 {
     Red,
     Blue,
-    Green
+    Green,
+    None
 }

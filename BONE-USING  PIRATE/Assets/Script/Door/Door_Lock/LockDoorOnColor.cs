@@ -10,6 +10,7 @@ using UnityEngine;
 /// <summary>
 /// 色に応じた鍵付きドアの処理を行うクラス
 /// </summary>
+[RequireComponent(typeof(SceneChange))]
 public class LockDoorOnColor : MonoBehaviour, IActivatable
 {
     //==================================================================
@@ -19,17 +20,33 @@ public class LockDoorOnColor : MonoBehaviour, IActivatable
     [Header("ドアの設定")]
 
     [SerializeField]
-    private KeyColor doorColor = KeyColor.Red;
+    private KeyColor needKeyColor = KeyColor.Red;
+
+    [SerializeField]
+    private bool requiresKey = true;
 
     private bool isOpen = false;
+
+    private SceneChange sceneChange;
 
     //==================================================================
     // プロパティ
     //==================================================================
 
-    public KeyColor DoorColor => doorColor;
+    public KeyColor NeedKeyColor => needKeyColor;
+
+    public bool RequiresKey => requiresKey;
 
     public bool IsOpen => isOpen;
+
+    //==================================================================
+    // 初期化  
+    //==================================================================
+
+    private void Start()
+    {
+        sceneChange = GetComponent<SceneChange>();
+    }
 
     //==================================================================
     // ドアを開く処理
@@ -39,9 +56,24 @@ public class LockDoorOnColor : MonoBehaviour, IActivatable
     {
         if(isOpen) { return; }
 
-        Debug.Log($"{gameObject.name}のドアが開きました");
+        //Debug.Log($"{gameObject.name}のドアが開きました");
 
         isOpen = true;
+
+        if(!RequiresKey) { EnterDoor(); }
+    }
+
+    //==================================================================
+    // ドアに入る処理
+    //==================================================================
+
+    public void EnterDoor()
+    {
+        if(!isOpen) { return; }
+
+        Debug.Log($"{gameObject.name}のドアに入りました");
+
+        sceneChange.ChangeScene(sceneChange.SceneName);
     }
 
     //==================================================================

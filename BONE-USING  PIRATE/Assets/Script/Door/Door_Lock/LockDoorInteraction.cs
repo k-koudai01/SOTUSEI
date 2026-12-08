@@ -34,17 +34,26 @@ public class LockDoorInteraction : Interactable
 
     protected override void Interact()
     {
-        if(lockDoor.IsOpen) { return; }
-
-        /* 鍵を持っていない */
-        if(!InventoryManager.Instance.HasKey(lockDoor.DoorColor))
+        if(!lockDoor.IsOpen)
         {
-            Debug.Log("対応する鍵を持っていません");
-            return;
-        }
+            if(lockDoor.RequiresKey)
+            {
+                /* 鍵を持っていない */
+                if(!InventoryManager.Instance.HasKey(lockDoor.NeedKeyColor))
+                {
+                    Debug.Log("対応する鍵を持っていません");
+                    return;
+                }
 
-        /* 鍵を持っている */
-        InventoryManager.Instance.UseKey(lockDoor.DoorColor);
-        lockDoor.OpenDoor();
+                /* 鍵を持っている場合だけ鍵を使用する */
+                InventoryManager.Instance.UseKey(lockDoor.NeedKeyColor);
+            }
+
+            lockDoor.OpenDoor();
+        }
+        else
+        {
+            lockDoor.EnterDoor();
+        }
     }
 }

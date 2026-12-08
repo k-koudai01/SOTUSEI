@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2305447104122430361}
   - component: {fileID: 1456640189770178672}
   - component: {fileID: 2262356205154754533}
+  - component: {fileID: 8346291666444371866}
   - component: {fileID: 8726094281411490101}
   - component: {fileID: 3397167152216636447}
   m_Layer: 0
@@ -141,6 +142,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8, y: 1.36}
   m_EdgeRadius: 0
+--- !u!114 &8346291666444371866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9000489095020555330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6baf7361223c02e4682ecfaaab1e8cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChange
+  sceneName: 
+  isRequireCollisionEnter: 0
 --- !u!114 &8726094281411490101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,7 +168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19282c9ff7e58494283fc9b7a6218ff3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LockDoorOnColor
-  doorColor: 0
+  needKeyColor: 0
+  requiresKey: 1
 --- !u!114 &3397167152216636447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,4 +184,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockDoorInteraction
   interactKey: 19
   interactButton: 5
-  lockDoor: {fileID: 0}
