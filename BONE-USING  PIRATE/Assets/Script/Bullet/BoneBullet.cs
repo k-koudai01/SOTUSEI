@@ -186,12 +186,6 @@ namespace Assets.Script.Bullet
             isRotationStopped = true;
             canBeCollected = true;
 
-            // 投げている間のColliderを無効化
-            if(projectCollider != null)
-            {
-                projectCollider.enabled = false;
-            }
-
             // 回収用Triggerを有効化
             if(pickupTrigger != null)
             {

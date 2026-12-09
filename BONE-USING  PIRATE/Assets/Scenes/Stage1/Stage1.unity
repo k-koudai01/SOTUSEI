@@ -2714,7 +2714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 310294237}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ThrowPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2730,7 +2730,7 @@ Transform:
   m_GameObject: {fileID: 310294236}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.31, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0.75, y: 0.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7725,7 +7725,7 @@ GameObject:
   - component: {fileID: 886373994}
   - component: {fileID: 886373996}
   - component: {fileID: 886373997}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -7992,6 +7992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Script.Character.Player.PlayerSystem.PlayerBoneThrow
   throwPoint: {fileID: 310294237}
   throwSpeed: 18
+  maxBoneCount: 30
   bonePool: {fileID: 1516784892}
 --- !u!4 &894796167 stripped
 Transform:
