@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1752817354829851}
   - component: {fileID: 4308797580850386399}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: bridge4_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
