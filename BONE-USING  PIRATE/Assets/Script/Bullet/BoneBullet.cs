@@ -5,7 +5,6 @@
 /*********************************************************************/
 
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Assets.Script.Bullet
@@ -36,6 +35,21 @@ namespace Assets.Script.Bullet
         [SerializeField]
         private float rotationSpeed = 360.0f; // 回転速度
         private float rotationDirection = 1.0f; // 回転方向 1: 時計回り, -1: 反時計回り
+        private bool isRotationStopped;
+
+        [Header("Colliderの設定")]
+        [SerializeField]
+        private Collider2D projectCollider; // 骨弾の当たり判定用コライダー
+
+        [SerializeField]
+        private Collider2D pickupTrigger;  // プレイヤーが骨を拾うためのコライダー
+
+        private bool canBeCollected = false; // 骨を拾えるかどうか
+
+        /// <summary>
+        /// 骨が回収されたときに通知するイベント
+        /// </summary>
+        public event Action<BoneBullet> Collected;
 
         //====================================================================================
         // 関数
@@ -85,6 +99,19 @@ namespace Assets.Script.Bullet
         {
             if(direction.sqrMagnitude <= 0.0001f) return;
 
+            isRotationStopped = false;
+            canBeCollected = false;
+
+            // コライダーの状態を初期化
+            if(projectCollider != null)
+            {
+                projectCollider.enabled = true;
+            }
+            if(pickupTrigger != null)
+            {
+                pickupTrigger.enabled = false;
+            }
+
             // 重力の状態を初期化
             gravityTimer = 0.0f;
 
@@ -113,6 +140,8 @@ namespace Assets.Script.Bullet
         /// </summary>
         private void UpdateRotation()
         {
+            if(isRotationStopped || boneVisual == null) return;
+
             boneVisual.Rotate
             (
                 0.0f,
@@ -129,6 +158,62 @@ namespace Assets.Script.Bullet
         {
             // 右向きなら時計回り、左向きなら反時計回り
             rotationDirection = -Mathf.Sign(direction);
+        }
+
+        //====================================================================================
+        // 衝突関数
+        //====================================================================================
+
+        /// <summary>
+        /// オブジェクトに衝突したとき
+        /// </summary>
+        /// <param name="collision"></param>
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if(collision.transform.root.CompareTag("Player"))
+            {
+                return;
+            }
+
+            // すでに停止済みなら処理しない
+            if(isRotationStopped)
+            {
+                return;
+            }
+
+            Debug.Log("衝突した相手：" + collision.gameObject.name);
+
+            isRotationStopped = true;
+            canBeCollected = true;
+
+            // 回収用Triggerを有効化
+            if(pickupTrigger != null)
+            {
+                pickupTrigger.enabled = true;
+            }
+
+            Debug.Log("骨回収可能！！");
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if(!canBeCollected) return;
+
+            // プレイヤーが骨を回収した場合の処理
+            if(!collision.CompareTag("Player"))
+            {
+                return;
+            }
+
+            canBeCollected = false;
+
+            if(pickupTrigger != null)
+            {
+                pickupTrigger.enabled = false;
+            }
+
+            // 骨が回収されたことを通知
+            Collected?.Invoke(this);
         }
     }
 }

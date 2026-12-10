@@ -1,5 +1,4 @@
-﻿using Assets.Script.Character.Player.PlayerState;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.Script.Character.Player.PlayerState
 {
