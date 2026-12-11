@@ -95,20 +95,31 @@ namespace Assets.Script.Character.Player.PlayerSystem
 
         }
 
+        /// <summary>
+        /// 物理演算の更新処理
+        /// </summary>
         private void FixedUpdate()
+        {
+            Move();
+        }
+
+        /// <summary>
+        /// 移動処理
+        /// </summary>
+        private void Move()
         {
             if(!canControl)
             {
-                // 操作が無効な場合、移動を停止する
                 rb.linearVelocity = new Vector2(0.0f, rb.linearVelocity.y);
                 return;
             }
-
+            
             float horizontalInput = moveDirection.x * moveSpeed;
 
             // 速度の設定
             rb.linearVelocity = new Vector2(horizontalInput, rb.linearVelocity.y);
         }
+        
 
         /// <summary>
         /// 移動方向を設定するメソッド
