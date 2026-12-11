@@ -667,7 +667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
   sceneName: 
-  isRequireCollisionEnter: 1
+  isRequireTriggerEnter: 1
 --- !u!1001 &491204031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3951,6 +3951,10 @@ PrefabInstance:
       value: GameclearScene
       objectReference: {fileID: 0}
     - target: {fileID: 8346291666444371866, guid: 27f45bf623a2dff459ab5d0a617192a9, type: 3}
+      propertyPath: isRequireTriggerEnter
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8346291666444371866, guid: 27f45bf623a2dff459ab5d0a617192a9, type: 3}
       propertyPath: isRequireCollisionEnter
       value: 0
       objectReference: {fileID: 0}
@@ -4040,13 +4044,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 881455854413738973, guid: 43e0558077202254d9e7aa651aeeef0e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 968136145235669908, guid: 43e0558077202254d9e7aa651aeeef0e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.13
+      value: 4.75
       objectReference: {fileID: 0}
     - target: {fileID: 968136145235669908, guid: 43e0558077202254d9e7aa651aeeef0e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.64
+      value: -2.52
       objectReference: {fileID: 0}
     - target: {fileID: 968136145235669908, guid: 43e0558077202254d9e7aa651aeeef0e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4106,6 +4114,10 @@ PrefabInstance:
       value: 0.075
       objectReference: {fileID: 0}
     - target: {fileID: -886631580781862037, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: requiredBoneCount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -886631580781862037, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: targets.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -4129,13 +4141,17 @@ PrefabInstance:
       propertyPath: plate
       value: 
       objectReference: {fileID: 53607947}
+    - target: {fileID: 1331733472592960876, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: pressDepth
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5913901
+      value: -3.28
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.5729501
+      value: -3.56
       objectReference: {fileID: 0}
     - target: {fileID: 2260447005182683461, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4173,6 +4189,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -6803343291197802280, guid: 0feff28a99862444693d71b08aa49523, type: 3}
+    - target: {fileID: 4439820141116400216, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: m_Color.b
+      value: 0.7830189
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439820141116400216, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: m_Color.g
+      value: 0.73398465
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439820141116400216, guid: 72acd8f8375ebab4094dc2664a8045b0, type: 3}
+      propertyPath: m_Color.r
+      value: 0.6537469
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

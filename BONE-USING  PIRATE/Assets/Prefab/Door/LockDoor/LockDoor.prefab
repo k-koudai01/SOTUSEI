@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
   sceneName: 
-  isRequireCollisionEnter: 0
+  isRequireTriggerEnter: 0
 --- !u!114 &8726094281411490101
 MonoBehaviour:
   m_ObjectHideFlags: 0

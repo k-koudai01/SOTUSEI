@@ -12,21 +12,28 @@ using System.Collections.Generic;
 /// 感圧板を調べたときの個別処理クラス
 /// </summary>
 [RequireComponent(typeof(PressurePlateMovement))]
+[RequireComponent(typeof(PressurePlateController))]
 public class PressurePlateInteraction : MonoBehaviour
 {
     //=====================================================================
     // 変数宣言
     //=====================================================================
 
-    [Header("起動に必要な感圧板の震度")]
+    [Header("起動に必要な骨の量")]
+
+    [Tooltip("起動に必要な骨数")]
     [SerializeField]
-    private float pressDepth = 0.1f;
+    [Range(0, 60)]
+    private int requiredBoneCount = 30;
 
     [Header("感圧板で起動する対象")]
+
     [SerializeField]
     private List<MonoBehaviour> targets = new();
 
     private PressurePlateMovement plateMovement;
+
+    private PressurePlateController plateController;
 
     private bool isActivated = false;
 
@@ -43,6 +50,7 @@ public class PressurePlateInteraction : MonoBehaviour
     private void Awake()
     {
         plateMovement = GetComponent<PressurePlateMovement>();
+        plateController = GetComponent<PressurePlateController>();
     }
 
     //=====================================================================
@@ -51,11 +59,15 @@ public class PressurePlateInteraction : MonoBehaviour
 
     private void Update()
     {
-        if(plateMovement.CurrentPressed < pressDepth) { isActivated = false; }
+        if(!CanInteract())
+        {
+            isActivated = false;
+            return;
+        }
 
         if(isActivated) { return; }
 
-        if(CanInteract()) { Interact(); }
+        Interact();
     }
 
     //=====================================================================
@@ -64,7 +76,12 @@ public class PressurePlateInteraction : MonoBehaviour
 
     protected bool CanInteract()
     {
-        return plateMovement.CurrentPressed >= pressDepth;
+        if(!plateController.IsPressed) { return false; }
+
+        if(InventoryManager.Instance == null) { return false; }
+
+        // 骨の所持数が必要数以上かどうかを判定
+        return InventoryManager.Instance.BoneCount >= requiredBoneCount;
     }
 
     //=====================================================================
@@ -104,5 +121,15 @@ public class PressurePlateInteraction : MonoBehaviour
                 Debug.LogWarning($"{target.name}はIActivatableを実装していません");
             }
         }
+    }
+
+    //=====================================================================
+    // エディター上の値チェック
+    //=====================================================================
+
+    private void OnValidate()
+    {
+        // requiredBoneCountの値を0から60の範囲に制限
+        requiredBoneCount = Mathf.Clamp(requiredBoneCount, 0, 60);
     }
 }

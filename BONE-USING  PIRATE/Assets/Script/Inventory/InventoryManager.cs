@@ -32,12 +32,13 @@ public class InventoryManager : MonoBehaviour
     // プロパティ
     //=====================================================================
 
+    /* 骨 */
     public int BoneCount => boneInventory.BoneCount;
+    public int MaxBoneCount => boneInventory.MaxBoneCount;
 
+    /* 鍵 */
     public int RedKeyCount => keyInventory.RedKeyCount;
-
     public int BlueKeyCount => keyInventory.BlueKeyCount;
-
     public int GreenKeyCount => keyInventory.GreenKeyCount;
 
     //=====================================================================

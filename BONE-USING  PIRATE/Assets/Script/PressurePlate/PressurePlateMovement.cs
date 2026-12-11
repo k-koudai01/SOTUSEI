@@ -44,8 +44,6 @@ public class PressurePlateMovement : MonoBehaviour
 
     private PressurePlateController plateController;
 
-    private PressurePlateInteraction plateInteraction;
-
     //=================================================================
     // プロパティ
     //=================================================================
@@ -63,22 +61,38 @@ public class PressurePlateMovement : MonoBehaviour
         if(plate == null)
         {
             Debug.LogError("感圧板のTransformが設定されていません。");
+            enabled = false;
             return;
         }
 
         plateController = GetComponent<PressurePlateController>();
-        plateInteraction = GetComponent<PressurePlateInteraction>();
 
         // 感圧板の初期位置と押された位置を計算
         originalPosition = plate.localPosition;
         pressedPosition = originalPosition + Vector3.down * pressDepth;
     }
 
+    //=================================================================
+    // 更新処理
+    //=================================================================
+
     private void Update()
     {
-        Vector3 targetPosition = plateController.IsPressed ? pressedPosition : originalPosition;
+        float weightRatio = GetBoneWeightRatio();
 
-        // 感圧板の位置を滑らかに補間して移動
+        Vector3 targetPosition = originalPosition;
+
+        if(plateController.IsPressed)
+        {
+            // 感圧板が押されている場合、押し込みの深さに応じて感圧板の位置を計算
+            targetPosition = Vector3.Lerp(
+                originalPosition,
+                pressedPosition,
+                weightRatio
+            );
+        }
+
+        // 感圧板の位置を滑らかに補間して更新
         plate.localPosition = Vector3.Lerp(
             plate.localPosition,
             targetPosition,
@@ -86,5 +100,22 @@ public class PressurePlateMovement : MonoBehaviour
         );
 
         currentPressed = originalPosition.y - plate.localPosition.y;
+    }
+
+    //=================================================================
+    // 骨の重さ計算
+    //=================================================================
+
+    private float GetBoneWeightRatio()
+    {
+        if(InventoryManager.Instance == null) { return 0f; }
+
+        int maxBoneCount = InventoryManager.Instance.MaxBoneCount;
+        if(maxBoneCount <= 0) { return 0f; }
+
+        // 骨の所持数に応じて0から1の範囲で比率を計算
+        return Mathf.Clamp01(
+            (float)InventoryManager.Instance.BoneCount / maxBoneCount
+        );
     }
 }
