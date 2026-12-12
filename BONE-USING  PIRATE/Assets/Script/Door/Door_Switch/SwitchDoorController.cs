@@ -32,7 +32,7 @@ public class SwitchDoorController : ObjectBase, IActivatable
 
     public void Activate()
     {
-        if (closeCoroutine != null)
+        if(closeCoroutine != null)
         {
             StopCoroutine(closeCoroutine);
         }

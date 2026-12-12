@@ -32,6 +32,8 @@ public class BoneInventory
 
     public int BoneCount => boneCount;
 
+    public int MaxBoneCount => maxBoneCount;
+
     //=====================================================================
     // 所持数変更関数
     //=====================================================================

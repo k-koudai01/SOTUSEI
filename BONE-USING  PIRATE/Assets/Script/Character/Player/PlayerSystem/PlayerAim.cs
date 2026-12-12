@@ -52,7 +52,7 @@ namespace Assets.Script.Character.Player.PlayerSystem
             {
                 if(DebugLogEnabled)
                 {
-                    Debug.Log($"Aim Direction: {aimDirection}");
+                    //Debug.Log($"Aim Direction: {aimDirection}");
                 }
             }
         }
