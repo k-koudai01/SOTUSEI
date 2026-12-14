@@ -10,15 +10,23 @@ using UnityEngine;
 /// <summary>
 /// スイッチを調べたときの個別処理クラス
 /// </summary>
+[RequireComponent(typeof(SwitchController))]
 public class SwitchInteraction : Interactable
 {
     //=====================================================================
     // 変数宣言
     //=====================================================================
 
-    [Header("スイッチ設定")]
-    [SerializeField]
     private SwitchController switchController;
+
+    //=====================================================================
+    // 初期化
+
+
+    private void Awake()
+    {
+        switchController = GetComponent<SwitchController>();
+    }
 
     //=====================================================================
     // インタラクト処理
