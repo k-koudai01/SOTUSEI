@@ -32,7 +32,7 @@ public abstract class Interactable : MonoBehaviour
     // プレイヤーとの接触判定
     //=====================================================================
 
-    private void OnTriggerEnter2D(Collider2D other)
+    protected virtual void OnTriggerEnter2D(Collider2D other)
     {
         //Debug.Log("範囲にプレイヤーが入りました。");
 
@@ -44,7 +44,7 @@ public abstract class Interactable : MonoBehaviour
         OnPlayerEnter(other.gameObject);
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    protected virtual void OnTriggerExit2D(Collider2D other)
     {
         //Debug.Log("範囲からプレイヤーが出ました。");
 
@@ -60,7 +60,7 @@ public abstract class Interactable : MonoBehaviour
     // 入力処理
     //=====================================================================
 
-    void Update()
+    private void Update()
     {
         if(!isPlayerNearby || !CanInteract()) { return; }
 

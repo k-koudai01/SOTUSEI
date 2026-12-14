@@ -88,7 +88,7 @@ public class PressurePlateInteraction : MonoBehaviour
     // インタラクト処理
     //=====================================================================
 
-    protected void Interact()
+    private void Interact()
     {
         Debug.Log("感圧板が起動しました");
 

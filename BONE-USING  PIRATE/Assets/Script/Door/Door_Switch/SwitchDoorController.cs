@@ -11,20 +11,29 @@ using UnityEngine;
 /// <summary>
 /// スイッチよって制御されるドアクラス
 /// </summary>
+[RequireComponent(typeof(DoorMovement))]
 public class SwitchDoorController : ObjectBase, IActivatable
 {
     //=====================================================================
     // 変数宣言
-    //===================================================================== 
-
-    [SerializeField]
-    private DoorMovement doorMovement;
+    //=====================================================================
 
     [Header("ドアが移動してから閉じるまでの時間")]
     [SerializeField]
     private float openDuration = 3f;
 
+    private DoorMovement doorMovement;
+
     private Coroutine closeCoroutine;
+
+    //=====================================================================
+    // 初期化処理
+    //=====================================================================
+
+    private void Awake()
+    {
+        doorMovement = GetComponent<DoorMovement>();
+    }
 
     //=====================================================================
     // ドアの開閉処理

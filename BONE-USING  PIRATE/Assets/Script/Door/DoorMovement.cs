@@ -27,10 +27,6 @@ public class DoorMovement : ObjectBase
     // 変数宣言
     //=====================================================================
 
-    [Header("移動対象")]
-    [SerializeField]
-    private Transform doorTransform;
-
     [Header("移動設定")]
     [SerializeField]
     private PositionMode positionMode = PositionMode.Automatic;
@@ -54,6 +50,8 @@ public class DoorMovement : ObjectBase
     // 内部変数
     //=====================================================================
 
+    private Transform doorTransform;
+
     private Vector3 initialPosition;
 
     private Coroutine moveCoroutine;
@@ -64,11 +62,7 @@ public class DoorMovement : ObjectBase
 
     private void Awake()
     {
-        if(doorTransform == null)
-        {
-            Debug.LogError("DoorTransformが設定されていません。", this);
-            return;
-        }
+        doorTransform = transform;
 
         // 最初の位置を取得
         initialPosition = doorTransform.localPosition;

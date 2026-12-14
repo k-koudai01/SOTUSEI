@@ -21,8 +21,6 @@ public class DoorMovementEditor : Editor
     // SerializedPropertyは、UnityのInspectorで表示される変数を扱うためのクラスです。
     // これにより、Inspector上での変数の表示や編集が容易になります。
 
-    private SerializedProperty doorTransform;
-
     private SerializedProperty positionMode;
 
     private SerializedProperty openOffset;
@@ -39,8 +37,6 @@ public class DoorMovementEditor : Editor
 
     private void OnEnable()
     {
-        doorTransform = serializedObject.FindProperty("doorTransform");
-
         positionMode = serializedObject.FindProperty("positionMode");
 
         openOffset = serializedObject.FindProperty("openOffset");
@@ -59,11 +55,6 @@ public class DoorMovementEditor : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-
-        // 移動対象
-        EditorGUILayout.PropertyField(doorTransform);
-
-        EditorGUILayout.Space();
 
         // 移動方式
         EditorGUILayout.PropertyField(positionMode);
