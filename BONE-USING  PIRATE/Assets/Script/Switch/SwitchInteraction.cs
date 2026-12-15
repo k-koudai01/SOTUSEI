@@ -45,8 +45,6 @@ public class SwitchInteraction : Interactable
     {
         base.OnTriggerEnter2D(other);
 
-        //Debug.Log("衝突");
-
         if(!other.CompareTag(bulletTag)) { return; }
 
         //Debug.Log("タグ条件クリア");
@@ -57,7 +55,6 @@ public class SwitchInteraction : Interactable
 
         //Debug.Log("レイヤー条件クリア");
 
-        // 条件に合う弾が当たったので起動する
         Interact();
     }
 
